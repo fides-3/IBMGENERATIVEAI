@@ -55,6 +55,8 @@ from sklearn.model_selection import train_test_split
 X_train,X_test,y_train,y_test=train_test_split(X,y,test_size=0.2,random_state=42)
 print (X_train.shape,X_test.shape,y_train.shape,y_test.shape)
 
+#x_train is the input feature for training the model and y_train is the target variable for training the model
+
 # Building the regression model
 from sklearn import linear_model
 regressor=linear_model.LinearRegression()
@@ -84,3 +86,6 @@ y_pred=regressor.predict(X_test.reshape(-1,1))
 print("Mean Absolute error: %.2f" % mean_absolute_error(y_test, y_pred))
 print("Mean Squared error: %.2f" % mean_squared_error(y_test, y_pred))
 print("R2-score: %.2f" % r2_score(y_test, y_pred))
+
+#x_test is the unseen data and y_pred is the predicted values from x_test
+#y_test are the actual values or answers
