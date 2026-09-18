@@ -8,7 +8,7 @@ from sklearn.neighbors import KNeighborsClassifier
 from sklearn.pipeline import Pipeline
 from sklearn.linear_model import LogisticRegression
 from sklearn.datasets import load_iris
-from sklearn.decomposition import PCA
+from sklearn.decomposition import PCA 
 from sklearn.metrics import classification_report,confusion_matrix,ConfusionMatrixDisplay
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
