@@ -68,11 +68,32 @@ for i in range (6):
     print(f"Item{i+1}:{sample_item}")
 
 batch_size=2
-dataloader=DataLoader(custom_dataset,batch_size=batch_size,shuffle=True)
+# dataloader=DataLoader(custom_dataset,batch_size=batch_size,shuffle=True)
 
-# itrerate through the dataloader
-for batch in dataloader:
-    print(batch)
+# # itrerate through the dataloader
+# for batch in dataloader:
+#     print(batch)
 
 
 # You will encounter an error when attempting to create batches for the tensors. This error arises because the tensor batches have unequal lengths. The data loader is using the default collate function
+
+# its purpose is to pad sequences within a batch to have equal lengths, which is a common preprocessing step in NLP tasks.
+
+# create a custom collate function
+
+def collate_fn(batch):
+    padded_batch=pad_sequence(batch,batch_first=True,padding_value=0)
+    return padded_batch
+
+
+# create a data loader with the custom collate function
+dataloader=DataLoader(custom_dataset,batch_size=batch_size,collate_fn=collate_fn)
+
+# Iterate through the dataloader
+for batch in dataloader:
+    for row in batch:
+        for idx in row:
+            words=[vocab.get_itos()[idx] for idx in row ]
+        print(words)    
+
+
